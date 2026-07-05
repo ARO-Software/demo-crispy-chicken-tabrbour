@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>كرسبي تشيكن طبربور · Crispy Chicken — بروستد ودجاج مقرمش في عمّان</title>
+<meta name="description" content="كرسبي تشيكن طبربور — بروستد ودجاج مقرمش طازج كل يوم في عمّان. مفتوح يومياً من ١١ صباحاً حتى ٣ فجراً. اطلب عبر واتساب أو زورنا في طبربور." />
+<meta name="theme-color" content="#17110E" />
+<meta property="og:title" content="كرسبي تشيكن طبربور · Crispy Chicken" />
+<meta property="og:description" content="بروستد ودجاج مقرمش طازج كل يوم — مفتوح حتى الـ ٣ فجراً في طبربور، عمّان." />
+<meta property="og:type" content="restaurant" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --char:#17110E;        /* warm near-black */
+    --char-2:#211711;      /* panel */
+    --char-3:#2C1F18;      /* raised card */
+    --red:#E01F26;         /* chili / brand red */
+    --red-deep:#B0141A;
+    --gold:#F7B500;        /* golden crisp / signage */
+    --gold-soft:#FFCB3D;
+    --cream:#FBF2E4;       /* warm off-white */
+    --cream-2:#F3E6D2;
+    --wood:#8A5330;        /* warm wood accent */
+    --muted:#C9B7A6;       /* warm muted text on dark */
+    --ok:#25D366;          /* whatsapp */
+
+    --maxw:1180px;
+    --gutter:clamp(1.15rem, 5vw, 3rem);
+    --radius:18px;
+    --radius-sm:12px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+
+    --f-display:"Lalezar", system-ui, sans-serif;
+    --f-body:"Tajawal", system-ui, sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--f-body);
+    background:var(--char);
+    color:var(--cream);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.08;margin:0;letter-spacing:.2px}
+
+  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+  .eyebrow{
+    font-weight:800;font-size:.82rem;letter-spacing:2.5px;
+    color:var(--gold);text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:.55rem;margin:0 0 .8rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--red);border-radius:2px}
+
+  /* golden crunch highlight — the signature marker */
+  .crunch{position:relative;white-space:nowrap;color:var(--gold-soft)}
+  .crunch::after{
+    content:"";position:absolute;inset-inline:-.08em;bottom:.08em;height:.34em;z-index:-1;
+    background:linear-gradient(100deg,var(--red-deep),var(--red));
+    transform:skewX(-11deg) rotate(-1deg);border-radius:3px;opacity:.9;
+  }
+
+  /* ---------- header ---------- */
+  .hdr{
+    position:fixed;inset-block-start:0;inset-inline:0;z-index:60;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:clamp(.75rem,2.4vw,1.25rem) var(--gutter);
+    transition:background .35s var(--ease),padding .35s var(--ease),box-shadow .35s var(--ease),backdrop-filter .35s var(--ease);
+  }
+  .hdr.scrolled{
+    background:color-mix(in srgb,var(--char) 88%,transparent);
+    backdrop-filter:blur(12px) saturate(1.2);
+    padding-block:.55rem;
+    box-shadow:0 1px 0 color-mix(in srgb,var(--gold) 22%,transparent),0 10px 30px rgba(0,0,0,.45);
+  }
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--f-display);font-size:clamp(1.15rem,2.6vw,1.5rem);line-height:1}
+  .brand .mark{
+    display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--red),var(--red-deep));
+    color:var(--cream);font-size:.62em;font-family:var(--f-display);
+    box-shadow:inset 0 0 0 2px var(--gold),0 6px 16px rgba(224,31,38,.4);
+    flex:none;
+  }
+  .brand b{color:var(--cream)}
+  .brand .cc{color:var(--gold)}
+  .brand small{display:block;font-family:var(--f-body);font-weight:700;font-size:.5em;letter-spacing:1px;color:var(--muted);margin-top:.15em}
+  .nav{display:none;align-items:center;gap:1.6rem;font-weight:700;font-size:.95rem}
+  .nav a{position:relative;color:var(--cream);opacity:.9;transition:opacity .2s,color .2s}
+  .nav a::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .28s var(--ease)}
+  .nav a:hover{opacity:1;color:var(--gold-soft)}
+  .nav a:hover::after{transform:scaleX(1)}
+  .btn-wa{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--ok);color:#04310f;font-weight:900;font-family:var(--f-body);
+    padding:.62rem 1.05rem;border-radius:999px;min-height:44px;
+    box-shadow:0 8px 22px rgba(37,211,102,.32);
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease),filter .2s;
+    white-space:nowrap;
+  }
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(37,211,102,.45);filter:brightness(1.04)}
+  .btn-wa svg{width:1.2em;height:1.2em;flex:none}
+  .hdr .btn-wa{font-size:.9rem;padding:.5rem .95rem}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    font-family:var(--f-body);font-weight:900;font-size:1.02rem;
+    padding:.95rem 1.6rem;border-radius:999px;min-height:52px;cursor:pointer;border:0;
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s,filter .2s;
+  }
+  .btn-primary{background:var(--ok);color:#04310f;box-shadow:0 12px 30px rgba(37,211,102,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(37,211,102,.5);filter:brightness(1.05)}
+  .btn-ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent)}
+  .btn-ghost:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--gold) 12%,transparent);box-shadow:inset 0 0 0 2px var(--gold)}
+  .btn-gold{background:var(--gold);color:#3a2600;box-shadow:0 12px 30px rgba(247,181,0,.32)}
+  .btn-gold:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 16px 38px rgba(247,181,0,.45)}
+  .btn svg{width:1.25em;height:1.25em;flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+  .hero__media{position:absolute;inset:0;z-index:-2}
+  .hero__media img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.08)}
+  .hero__media::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 80% at 78% 12%,transparent,rgba(23,17,14,.35) 55%,var(--char) 100%),
+      linear-gradient(0deg,var(--char) 4%,rgba(23,17,14,.72) 34%,rgba(23,17,14,.28) 70%,rgba(23,17,14,.55) 100%);
+  }
+  .hero__grain{position:absolute;inset:0;z-index:-1;opacity:.5;mix-blend-mode:soft-light;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");}
+  .hero__inner{padding-block:8.5rem 3.2rem;max-width:760px}
+  .hero .badge{
+    display:inline-flex;align-items:center;gap:.55rem;
+    background:color-mix(in srgb,var(--red) 92%,#000);color:var(--cream);
+    font-weight:800;font-size:.82rem;letter-spacing:.6px;
+    padding:.5rem .95rem;border-radius:999px;margin-bottom:1.15rem;
+    box-shadow:0 6px 20px rgba(224,31,38,.35),inset 0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent);
+  }
+  .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 var(--gold);animation:pulse 2.4s var(--ease) infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(247,181,0,.7)}70%{box-shadow:0 0 0 11px rgba(247,181,0,0)}100%{box-shadow:0 0 0 0 rgba(247,181,0,0)}}
+  .hero h1{font-size:clamp(3rem,12vw,6.4rem);color:var(--cream);text-shadow:0 4px 34px rgba(0,0,0,.5)}
+  .hero h1 .brandline{display:block;color:var(--gold);font-size:.42em;letter-spacing:6px;font-family:var(--f-body);font-weight:900;margin-bottom:.35em;text-shadow:none}
+  .hero p.lead{font-size:clamp(1.05rem,3.4vw,1.35rem);color:var(--cream);max-width:38ch;margin:1.1rem 0 1.9rem;font-weight:500;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:.85rem}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2.2rem;font-weight:700;font-size:.92rem;color:var(--muted)}
+  .hero .meta span{display:inline-flex;align-items:center;gap:.45rem}
+  .hero .meta svg{width:1.05em;height:1.05em;color:var(--gold)}
+  .scrollcue{position:absolute;inset-block-end:1.1rem;inset-inline-start:50%;transform:translateX(50%);z-index:2;color:var(--muted);font-size:.72rem;letter-spacing:2px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:.4rem;opacity:.85}
+  .scrollcue .line{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:cue 2s var(--ease) infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.4);opacity:.4;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
+
+  /* ---------- section shell ---------- */
+  section{position:relative}
+  .band{padding-block:clamp(4rem,9vw,7rem)}
+  .band--cream{background:var(--cream);color:var(--char)}
+  .band--cream .eyebrow{color:var(--red)}
+  .band--cream .eyebrow::before{background:var(--gold)}
+  .head{max-width:640px;margin-bottom:clamp(2rem,5vw,3.2rem)}
+  .head h2{font-size:clamp(2.1rem,7vw,3.5rem)}
+  .head p{font-size:1.05rem;margin:.9rem 0 0;color:inherit;opacity:.86}
+  .band:not(.band--cream) .head p{color:var(--muted);opacity:1}
+
+  /* strip divider — sizzling gold rule */
+  .rule{height:4px;border:0;margin:0;background:
+    repeating-linear-gradient(90deg,var(--red) 0 22px,var(--gold) 22px 30px)}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+  .about-copy p{font-size:1.06rem;color:var(--muted)}
+  .about-copy p strong{color:var(--cream);font-weight:800}
+  .feats{list-style:none;padding:0;margin:1.8rem 0 0;display:grid;gap:.9rem}
+  .feats li{display:flex;gap:.85rem;align-items:flex-start;font-weight:600}
+  .feats .ic{flex:none;width:2.5rem;height:2.5rem;border-radius:12px;display:grid;place-items:center;
+    background:var(--char-3);color:var(--gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 30%,transparent)}
+  .feats .ic svg{width:1.35rem;height:1.35rem}
+  .feats b{display:block;color:var(--cream);font-weight:800;font-size:1.02rem}
+  .feats span{color:var(--muted);font-weight:500;font-size:.92rem}
+  .about-figure{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .about-figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .about-figure .tag{position:absolute;inset-block-end:1rem;inset-inline-start:1rem;background:var(--gold);color:#3a2600;
+    font-family:var(--f-display);font-size:1.1rem;padding:.35rem 1rem;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+
+  /* ---------- menu ---------- */
+  .menu-cat{margin-top:clamp(2.4rem,5vw,3.4rem)}
+  .menu-cat:first-of-type{margin-top:0}
+  .cat-head{display:flex;align-items:baseline;gap:.9rem;margin-bottom:1.4rem;flex-wrap:wrap}
+  .cat-head h3{font-size:clamp(1.7rem,5vw,2.4rem);color:var(--red)}
+  .cat-head .en{font-weight:900;letter-spacing:2px;font-size:.8rem;color:var(--wood);text-transform:uppercase}
+  .cat-head .fill{flex:1;height:2px;min-width:20px;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px);opacity:.7}
+  .items{display:grid;gap:.95rem}
+  .item{
+    background:var(--char-2);border-radius:var(--radius-sm);padding:1.15rem 1.25rem;
+    display:grid;grid-template-columns:1fr auto;gap:.15rem .9rem;align-items:baseline;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+    transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;
+  }
+  .item:hover{transform:translateY(-3px);background:var(--char-3);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 32%,transparent),0 16px 30px rgba(0,0,0,.4)}
+  .band--cream .item{background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.05),0 10px 24px rgba(138,83,48,.08)}
+  .band--cream .item:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--red) 30%,transparent),0 18px 34px rgba(138,83,48,.16)}
+  .item .name{font-weight:800;font-size:1.08rem;color:var(--cream)}
+  .band--cream .item .name{color:var(--char)}
+  .item .price{font-family:var(--f-display);font-size:1.25rem;color:var(--gold);white-space:nowrap}
+  .band--cream .item .price{color:var(--red)}
+  .item .price small{font-family:var(--f-body);font-weight:700;font-size:.62em;opacity:.8;margin-inline-start:.15em}
+  .item .desc{grid-column:1/-1;color:var(--muted);font-size:.9rem;margin-top:.2rem;font-weight:500}
+  .band--cream .item .desc{color:#7a6552}
+  .item .hot{display:inline-block;margin-inline-start:.5rem;font-size:.65rem;font-weight:900;letter-spacing:.5px;
+    background:var(--red);color:#fff;padding:.12rem .5rem;border-radius:999px;vertical-align:middle}
+  .menu-note{margin-top:2.2rem;font-size:.86rem;color:var(--muted);opacity:.85;text-align:center}
+  .band--cream .menu-note{color:#8a7460}
+
+  /* ---------- gallery ---------- */
+  .gal{display:grid;gap:.85rem;grid-template-columns:1fr}
+  .gal figure{position:relative;margin:0;border-radius:var(--radius-sm);overflow:hidden;background:var(--char-2)}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+  .gal figure:hover img{transform:scale(1.07)}
+  .gal figcaption{position:absolute;inset-block-end:0;inset-inline:0;padding:1.4rem .95rem .8rem;
+    font-weight:700;font-size:.9rem;color:var(--cream);
+    background:linear-gradient(0deg,rgba(0,0,0,.72),transparent);
+    transform:translateY(8px);opacity:0;transition:opacity .3s,transform .3s}
+  .gal figure:hover figcaption{opacity:1;transform:translateY(0)}
+  .gal .g-tall{aspect-ratio:3/4}
+  .gal .g-wide{aspect-ratio:16/10}
+
+  /* ---------- visit ---------- */
+  .visit-grid{display:grid;gap:clamp(1.5rem,4vw,2.4rem)}
+  .info-card{background:var(--char-2);border-radius:var(--radius);padding:clamp(1.4rem,4vw,2.1rem);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+  .info-card h3{font-size:1.7rem;color:var(--gold);margin-bottom:1rem}
+  .hours-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px dashed color-mix(in srgb,var(--muted) 30%,transparent)}
+  .hours-row:last-of-type{border-bottom:0}
+  .hours-row .d{font-weight:800;color:var(--cream)}
+  .hours-row .t{color:var(--gold-soft);font-weight:700;font-variant-numeric:tabular-nums}
+  .open-pill{display:inline-flex;align-items:center;gap:.5rem;background:color-mix(in srgb,var(--ok) 18%,transparent);
+    color:var(--ok);font-weight:800;font-size:.9rem;padding:.5rem .9rem;border-radius:999px;margin-top:1.1rem;
+    box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 45%,transparent)}
+  .addr{display:flex;gap:.7rem;align-items:flex-start;margin-top:1.3rem;color:var(--muted);font-weight:600}
+  .addr svg{flex:none;width:1.3rem;height:1.3rem;color:var(--red);margin-top:.15rem}
+  .map-frame{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45);min-height:300px}
+  .map-frame iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:saturate(1.05)}
+  .map-actions{margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.75rem}
+
+  /* ---------- final CTA ---------- */
+  .cta{position:relative;text-align:center;overflow:hidden;isolation:isolate}
+  .cta__bg{position:absolute;inset:0;z-index:-2}
+  .cta__bg img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+  .cta__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,17,14,.92),rgba(176,20,26,.78))}
+  .cta .wrap{position:relative;z-index:1}
+  .cta h2{font-size:clamp(2.2rem,8vw,4rem);color:var(--cream)}
+  .cta p{max-width:46ch;margin:1rem auto 2rem;color:var(--cream);font-size:1.1rem;opacity:.95}
+  .cta .cta-row{display:flex;flex-wrap:wrap;gap:.85rem;justify-content:center}
+  .cta .phone{margin-top:1.6rem;font-family:var(--f-display);font-size:clamp(1.5rem,6vw,2.2rem);color:var(--gold);direction:ltr;display:inline-block}
+
+  /* ---------- footer ---------- */
+  footer{background:#100B09;padding-block:2.6rem;text-align:center}
+  .foot-brand{font-family:var(--f-display);font-size:1.5rem;color:var(--cream)}
+  .foot-brand .cc{color:var(--gold)}
+  footer .sub{color:var(--muted);font-size:.9rem;margin-top:.4rem}
+  footer .social{display:flex;gap:1rem;justify-content:center;margin:1.3rem 0}
+  footer .social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--char-3);color:var(--cream);transition:transform .2s var(--ease),background .2s,color .2s}
+  footer .social a:hover{transform:translateY(-3px);background:var(--gold);color:#3a2600}
+  footer .social svg{width:1.3rem;height:1.3rem}
+  .credit{margin-top:1.2rem;font-size:.82rem;color:var(--muted);opacity:.8}
+  .credit a{color:var(--gold-soft);font-weight:700}
+
+  /* ---------- floating WA (mobile) ---------- */
+  .fab{position:fixed;inset-block-end:1.05rem;inset-inline-end:1.05rem;z-index:70;
+    display:inline-flex;align-items:center;gap:.55rem;
+    background:var(--ok);color:#04310f;font-weight:900;font-family:var(--f-body);
+    padding:.85rem 1.15rem;border-radius:999px;min-height:52px;
+    box-shadow:0 12px 30px rgba(37,211,102,.45);
+    transform:translateY(140%);transition:transform .4s var(--ease),filter .2s}
+  .fab.show{transform:translateY(0)}
+  .fab:hover{filter:brightness(1.05)}
+  .fab svg{width:1.4em;height:1.4em}
+  .fab .lbl{display:none}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+  /* ---------- responsive ---------- */
+  @media(min-width:640px){
+    .items{grid-template-columns:1fr 1fr}
+    .item .desc{grid-column:1/-1}
+    .gal{grid-template-columns:1fr 1fr}
+    .fab .lbl{display:inline}
+    .hero__media img{object-position:center 40%}
+  }
+  @media(min-width:860px){
+    .nav{display:flex}
+    .about-grid{grid-template-columns:1.15fr .85fr}
+    .about-figure{order:2}
+    .visit-grid{grid-template-columns:1fr 1.1fr}
+    .gal{grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr}
+    .gal .span2{grid-column:span 2}
+    .fab{display:none}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+    .hero__media img{transform:none}
+    .gal figcaption{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top" aria-label="كرسبي تشيكن طبربور - الصفحة الرئيسية">
+    <span class="mark" aria-hidden="true">CC</span>
+    <span><b>Crispy</b> <span class="cc">Chicken</span><small>طبربور · عمّان</small></span>
+  </a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="#about">عن المطعم</a>
+    <a href="#menu">المنيو</a>
+    <a href="#gallery">المعرض</a>
+    <a href="#visit">زورونا</a>
+  </nav>
+  <a class="btn-wa" href="https://wa.me/96265050500?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%83%D8%B1%D8%B3%D8%A8%D9%8A%20%D8%AA%D8%B4%D9%8A%D9%83%D9%86%20%D8%B7%D8%A8%D8%B1%D8%A8%D9%88%D8%B1" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.09c-.25.7-1.44 1.33-1.99 1.36-.53.04-1.02.24-3.43-.72-2.89-1.14-4.74-4.08-4.88-4.27-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.29.56-.36.75-.36.19 0 .38 0 .54.01.17.01.41-.07.64.49.25.6.84 2.08.91 2.23.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.19-.21.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.18 1.4Z"/></svg>
+    اطلب الآن
+  </a>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div class="hero__media" aria-hidden="true">
+    <img id="heroImg" src="assets/chicken-tray.jpg" alt="" fetchpriority="high" width="1280" height="1010" />
+  </div>
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <span class="badge reveal in"><span class="dot" aria-hidden="true"></span>مفتوح الآن · حتى الـ ٣ فجراً</span>
+    <h1 class="reveal in d1">
+      <span class="brandline">CRISPY CHICKEN</span>
+      دجاج <span class="crunch">مقرمش</span><br />على أصوله
+    </h1>
+    <p class="lead reveal in d2">بروستد ذهبي، ستربس هشّة من برّا وطريّة من جوّا، وسندويشات بتشبع — يتقلى طازج لحظة ما تطلبه، هون في طبربور.</p>
+    <div class="cta-row reveal in d3">
+      <a class="btn btn-primary" href="https://wa.me/96265050500?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%83%D8%B1%D8%B3%D8%A8%D9%8A%20%D8%AA%D8%B4%D9%8A%D9%83%D9%86%20%D8%B7%D8%A8%D8%B1%D8%A8%D9%88%D8%B1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.09c-.25.7-1.44 1.33-1.99 1.36-.53.04-1.02.24-3.43-.72-2.89-1.14-4.74-4.08-4.88-4.27-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.29.56-.36.75-.36.19 0 .38 0 .54.01.17.01.41-.07.64.49.25.6.84 2.08.91 2.23.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.19-.21.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.18 1.4Z"/></svg>
+        اطلب عبر واتساب
+      </a>
+      <a class="btn btn-ghost" href="#menu">شوف المنيو</a>
+    </div>
+    <div class="meta reveal in d4">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 15 8l7 .9-5 4.7 1.3 7L12 17l-6.3 3.6L7 13.6 2 8.9 9 8z"/></svg>تقييم ٤.١ على خرائط جوجل</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>يومياً ١١ ص – ٣ فجراً</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14M6 11a6 6 0 0 1 12 0M4 11h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/></svg>درايف ثرو · سفري · صالة</span>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><span class="line"></span>SCROLL</div>
+</section>
+
+<hr class="rule" />
+
+<!-- ===== ABOUT ===== -->
+<section class="band" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <p class="eyebrow reveal">قصتنا</p>
+      <h2 class="head reveal" style="font-size:clamp(2.1rem,7vw,3.5rem);margin-bottom:1rem">مطبخ ما بينام<br/>ودجاج ما بيبرد</h2>
+      <p class="reveal d1">في <strong>كرسبي تشيكن طبربور</strong> ما في تشيكن جاهز على الرفّ. كل قطعة بتتغطّس بخلطة بهاراتنا وتتقلى لحظة الطلب لتطلعلك <strong>ذهبية ومقرمشة</strong> — قرمشة بتسمعها قبل ما تدوقها.</p>
+      <p class="reveal d1">من قلب طبربور، فتحنا أبوابنا لأهل المنطقة: قعدة عيلة مريحة، درايف ثرو سريع، وطلبات سفري لحدّ باب البيت. وبما إنّه الليل عنا طويل، ضلّينا فاتحين <strong>لحدّ الـ ٣ الفجر</strong>.</p>
+      <ul class="feats">
+        <li class="reveal d2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s5 3 5 8a5 5 0 0 1-10 0c0-2 1-3 1-3s2 1 2 3M12 22v-4"/></svg></span><div><b>يتقلى طازج</b><span>زيت نظيف وخلطة بهارات خاصة — قرمشة صحّ</span></div></li>
+        <li class="reveal d2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>مفتوح لـ ٣ الفجر</b><span>سهرتك ناقصها بروستد؟ إحنا جاهزين</span></div></li>
+        <li class="reveal d3"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11h14M6 11a6 6 0 0 1 12 0M4 11h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/></svg></span><div><b>درايف ثرو وسفري</b><span>استلم بسيارتك أو خلّينا نوصّلك</span></div></li>
+        <li class="reveal d3"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><div><b>قعدة عيلية</b><span>صالة واسعة ومريحة تليق بالعزايم</span></div></li>
+      </ul>
+    </div>
+    <figure class="about-figure reveal d1">
+      <img src="assets/interior-lounge.jpg" alt="الجلسة الداخلية في كرسبي تشيكن مع فواصل خشبية وحمراء لامعة وشعار الطباخ المميّز" width="1280" height="720" loading="lazy" />
+      <span class="tag">أهلاً وسهلاً</span>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="band band--cream" id="menu">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">المنيو</p>
+      <h2>اختار قرمشتك</h2>
+      <p>تشكيلة بروستد ودجاج مقرمش وسندويشات وإضافات — كلّها تتحضّر طازجة عند الطلب. الأسعار بالدينار الأردني (د.أ).</p>
+    </div>
+
+    <div class="menu-cat reveal">
+      <div class="cat-head"><h3>بروستد</h3><span class="en">Broasted</span><span class="fill" aria-hidden="true"></span></div>
+      <div class="items">
+        <div class="item"><span class="name">ربع بروستد</span><span class="price">١.٧٥ <small>د.أ</small></span><p class="desc">قطعة دجاج بروستد مقرمشة مع خبز وثومية وصوص.</p></div>
+        <div class="item"><span class="name">نص بروستد</span><span class="price">٣.٢٥ <small>د.أ</small></span><p class="desc">أربع قطع بروستد ذهبية مع بطاطا وثومية وكول سلو.</p></div>
+        <div class="item"><span class="name">دجاجة بروستد كاملة</span><span class="price">٦.٥٠ <small>د.أ</small></span><p class="desc">دجاجة كاملة مقرمشة — تكفي العيلة، مع الإضافات.</p></div>
+        <div class="item"><span class="name">بوكس عائلي <span class="hot">الأكثر طلباً</span></span><span class="price">١٢.٩٠ <small>د.أ</small></span><p class="desc">دجاجتين بروستد + ٨ ستربس + بطاطا كبير + ٤ صوصات + ٤ خبزات.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-cat reveal">
+      <div class="cat-head"><h3>وجبات الدجاج</h3><span class="en">Chicken Meals</span><span class="fill" aria-hidden="true"></span></div>
+      <div class="items">
+        <div class="item"><span class="name">وجبة ستربس</span><span class="price">٣.٥٠ <small>د.أ</small></span><p class="desc">٥ ستربس مقرمشة + بطاطا + مشروب + صوص على ذوقك.</p></div>
+        <div class="item"><span class="name">وجبة فيليه</span><span class="price">٣.٧٥ <small>د.أ</small></span><p class="desc">فيليه صدر دجاج بانيه + بطاطا + مشروب.</p></div>
+        <div class="item"><span class="name">وجبة أجنحة حارة <span class="hot">حار</span></span><span class="price">٣.٦٠ <small>د.أ</small></span><p class="desc">٨ أجنحة بصوص بافلو حار + بطاطا + مشروب.</p></div>
+        <div class="item"><span class="name">وجبة ناجتس</span><span class="price">٢.٩٠ <small>د.أ</small></span><p class="desc">٩ قطع ناجتس للصغار (والكبار) + بطاطا + مشروب.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-cat reveal">
+      <div class="cat-head"><h3>سندويشات</h3><span class="en">Sandwiches</span><span class="fill" aria-hidden="true"></span></div>
+      <div class="items">
+        <div class="item"><span class="name">سندويش كرسبي زنجر</span><span class="price">٢.٢٥ <small>د.أ</small></span><p class="desc">فيليه دجاج مقرمش، خس، مايونيز، مخلل — بخبزة طرية.</p></div>
+        <div class="item"><span class="name">فولكانو برجر <span class="hot">حار</span></span><span class="price">٢.٩٥ <small>د.أ</small></span><p class="desc">برجر دجاج مقرمش بصوص فولكانو الناري وجبنة شيدر.</p></div>
+        <div class="item"><span class="name">سندويش فوت لونج</span><span class="price">٣.٤٠ <small>د.أ</small></span><p class="desc">خبزة طويلة محشية ستربس وخضار وصوص خاص.</p></div>
+        <div class="item"><span class="name">تويستر</span><span class="price">٢.٦٠ <small>د.أ</small></span><p class="desc">صاج ملفوف بستربس مقرمشة، خضار وصلصة ثومية.</p></div>
+      </div>
+    </div>
+
+    <div class="menu-cat reveal">
+      <div class="cat-head"><h3>إضافات ومشروبات</h3><span class="en">Sides &amp; Drinks</span><span class="fill" aria-hidden="true"></span></div>
+      <div class="items">
+        <div class="item"><span class="name">بطاطا مقلية</span><span class="price">١.٠٠ <small>د.أ</small></span><p class="desc">بطاطا ذهبية مقرمشة — صغير أو كبير.</p></div>
+        <div class="item"><span class="name">كول سلو</span><span class="price">٠.٧٥ <small>د.أ</small></span><p class="desc">سلطة ملفوف كريمية باردة تكسر حرارة القرمشة.</p></div>
+        <div class="item"><span class="name">صوصات إضافية</span><span class="price">٠.٤٠ <small>د.أ</small></span><p class="desc">ثومية · باربكيو · حار · رانش · جبنة.</p></div>
+        <div class="item"><span class="name">مشروبات غازية</span><span class="price">٠.٦٠ <small>د.أ</small></span><p class="desc">كينزا وتشكيلة مشروبات باردة معلّبة.</p></div>
+      </div>
+    </div>
+
+    <p class="menu-note">* منيو تعريفي يمثّل أصناف المطعم لأغراض العرض — للطلب والأسعار المحدّثة تواصلوا معنا عبر واتساب.</p>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="band" id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">من عنا</p>
+      <h2>شوف الأجواء</h2>
+      <p>من الواجهة لحدّ الصحن — لقطات من فرعنا في طبربور.</p>
+    </div>
+    <div class="gal">
+      <figure class="g-wide span2 reveal">
+        <img src="assets/chicken-tray.jpg" alt="صينية وجبة كرسبي تشيكن: ستربس دجاج مقرمش وسندويش وبطاطا في علب المطعم مع مشروبات كينزا الباردة" width="1280" height="1010" loading="lazy" />
+        <figcaption>الوجبة كاملة · ستربس · سندويش · بطاطا</figcaption>
+      </figure>
+      <figure class="g-tall reveal d1">
+        <img src="assets/storefront-day.jpg" alt="واجهة فرع كرسبي تشيكن في طبربور نهاراً مع لوحة درايف ثرو وشعار الطباخ المميّز" width="1280" height="720" loading="lazy" />
+        <figcaption>فرعنا في طبربور · درايف ثرو</figcaption>
+      </figure>
+      <figure class="g-wide reveal">
+        <img src="assets/interior-dining.jpg" alt="صالة الطعام الداخلية بمقاعد حمراء وبرتقالية وطاولات خشبية وإضاءة دافئة" width="1280" height="720" loading="lazy" />
+        <figcaption>صالة واسعة ومريحة</figcaption>
+      </figure>
+      <figure class="g-wide reveal d1">
+        <img src="assets/interior-lounge.jpg" alt="ركن الجلوس الداخلي مع فواصل خشبية وحمراء لامعة وشعار الطباخ على الجدار" width="1280" height="720" loading="lazy" />
+        <figcaption>ركن العيلة</figcaption>
+      </figure>
+      <figure class="g-wide span2 reveal">
+        <img src="assets/exterior-dusk.jpg" alt="مبنى مطعم كرسبي تشيكن مضاءً وقت الغروب بواجهة حمراء وخشبية وإضاءة نيون" width="1280" height="720" loading="lazy" />
+        <figcaption>نورنا شغّال لـ ٣ الفجر</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- ===== VISIT ===== -->
+<section class="band" id="visit">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">زورونا</p>
+      <h2>وين ومتى</h2>
+      <p>في قلب طبربور — ولإنّه ليلنا طويل، فاتحين كل يوم لحدّ ٣ الفجر.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="info-card reveal">
+        <h3>ساعات الدوام</h3>
+        <div class="hours-row"><span class="d">السبت – الخميس</span><span class="t">١١:٠٠ ص – ٣:٠٠ فجراً</span></div>
+        <div class="hours-row"><span class="d">الجمعة</span><span class="t">١١:٠٠ ص – ٣:٠٠ فجراً</span></div>
+        <div class="open-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:1.1em;height:1.1em"><path d="M20 6 9 17l-5-5"/></svg>مفتوح الآن · نستقبلكم يومياً</div>
+        <div class="addr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span>طبربور، حيّ الشهيد، عمّان، الأردن<br/><span style="opacity:.75;font-weight:500">XWRQ+7X8, Ash Shahid, Amman</span></span>
+        </div>
+        <div class="map-actions">
+          <a class="btn btn-gold" href="https://maps.google.com/?cid=11718582970791875179&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 22 2l-9 19-2-8-8-2Z"/></svg>
+            الاتجاهات · Directions
+          </a>
+          <a class="btn btn-ghost" href="tel:+96265050500" style="min-height:52px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+            اتصل بنا
+          </a>
+        </div>
+      </div>
+      <div class="map-frame reveal d1">
+        <iframe src="https://maps.google.com/maps?q=31.990531799999996,35.939363199999995&z=17&hl=ar&output=embed" title="موقع كرسبي تشيكن طبربور على خرائط جوجل" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="band cta" id="contact">
+  <div class="cta__bg" aria-hidden="true"><img src="assets/exterior-dusk.jpg" alt="" width="1280" height="720" loading="lazy" /></div>
+  <div class="wrap">
+    <p class="eyebrow reveal" style="justify-content:center">جاهز تطلب؟</p>
+    <h2 class="reveal d1">قرمشتك على بُعد رسالة</h2>
+    <p class="reveal d1">ابعتلنا طلبك على واتساب ونجهّزه طازج — سفري، استلام، أو درايف ثرو. ولو حابب تحكي معنا، رقمنا تحت.</p>
+    <div class="cta-row reveal d2">
+      <a class="btn btn-primary" href="https://wa.me/96265050500?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%83%D8%B1%D8%B3%D8%A8%D9%8A%20%D8%AA%D8%B4%D9%8A%D9%83%D9%86%20%D8%B7%D8%A8%D8%B1%D8%A8%D9%88%D8%B1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.09c-.25.7-1.44 1.33-1.99 1.36-.53.04-1.02.24-3.43-.72-2.89-1.14-4.74-4.08-4.88-4.27-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.29.56-.36.75-.36.19 0 .38 0 .54.01.17.01.41-.07.64.49.25.6.84 2.08.91 2.23.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.19-.21.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.18 1.4Z"/></svg>
+        اطلب عبر واتساب
+      </a>
+      <a class="btn btn-gold" href="tel:+96265050500">اتصل: 505 0500</a>
+    </div>
+    <div class="reveal d2"><a class="phone" href="tel:+96265050500" dir="ltr">+962 6 505 0500</a></div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">Crispy <span class="cc">Chicken</span> · طبربور</div>
+    <p class="sub">بروستد ودجاج مقرمش · طبربور، عمّان · مفتوح يومياً ١١ ص – ٣ فجراً</p>
+    <div class="social">
+      <a href="https://wa.me/96265050500" target="_blank" rel="noopener" aria-label="واتساب">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.09c-.25.7-1.44 1.33-1.99 1.36-.53.04-1.02.24-3.43-.72-2.89-1.14-4.74-4.08-4.88-4.27-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.29.56-.36.75-.36.19 0 .38 0 .54.01.17.01.41-.07.64.49.25.6.84 2.08.91 2.23.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.19-.21.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.18 1.4Z"/></svg>
+      </a>
+      <a href="tel:+96265050500" aria-label="اتصل بنا">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+      </a>
+      <a href="https://maps.google.com/?cid=11718582970791875179&g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener" aria-label="موقعنا على الخريطة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      </a>
+    </div>
+    <p class="credit">Demo by ARO Solutions · <a href="tel:+96265050500" dir="ltr">+962 6 505 0500</a></p>
+  </div>
+</footer>
+
+<!-- floating whatsapp (mobile) -->
+<a class="fab" id="fab" href="https://wa.me/96265050500?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%83%D8%B1%D8%B3%D8%A8%D9%8A%20%D8%AA%D8%B4%D9%8A%D9%83%D9%86%20%D8%B7%D8%A8%D8%B1%D8%A8%D9%88%D8%B1" target="_blank" rel="noopener" aria-label="اطلب عبر واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.09c-.25.7-1.44 1.33-1.99 1.36-.53.04-1.02.24-3.43-.72-2.89-1.14-4.74-4.08-4.88-4.27-.14-.19-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.26-.29.56-.36.75-.36.19 0 .38 0 .54.01.17.01.41-.07.64.49.25.6.84 2.08.91 2.23.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.28 2.3 1.42.29.14.46.12.63-.07.19-.21.72-.84.91-1.13.19-.29.38-.24.64-.14.26.09 1.65.78 1.93.92.29.14.48.21.55.33.07.12.07.7-.18 1.4Z"/></svg>
+  <span class="lbl">اطلب واتساب</span>
+</a>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* sticky header condense + FAB */
+  var hdr = document.getElementById("hdr");
+  var fab = document.getElementById("fab");
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if(y > 40){ hdr.classList.add("scrolled"); } else { hdr.classList.remove("scrolled"); }
+    if(y > 520){ fab.classList.add("show"); } else { fab.classList.remove("show"); }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* scroll reveal */
+  var revs = Array.prototype.slice.call(document.querySelectorAll(".reveal:not(.in)"));
+  if(reduce || !("IntersectionObserver" in window)){
+    revs.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:0.12});
+    revs.forEach(function(el){ io.observe(el); });
+  }
+
+  /* gentle hero parallax (transform only, rAF-throttled) */
+  if(!reduce){
+    var heroImg = document.getElementById("heroImg");
+    var ticking = false;
+    window.addEventListener("scroll", function(){
+      if(ticking) return;
+      ticking = true;
+      requestAnimationFrame(function(){
+        var y = window.pageYOffset;
+        if(y < window.innerHeight){
+          heroImg.style.transform = "scale(1.08) translateY(" + (y * 0.12) + "px)";
+        }
+        ticking = false;
+      });
+    }, {passive:true});
+  }
+})();
+</script>
+</body>
+</html>
